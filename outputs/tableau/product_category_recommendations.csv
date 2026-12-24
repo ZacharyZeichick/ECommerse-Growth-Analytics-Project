@@ -1,0 +1,27 @@
+category,strategic_role,net_revenue,estimated_net_margin_pct,avg_lifetime_margin_if_first_purchase,pct_margin_after_first_order,recommendation_note
+Outerwear & Coats,Revenue leader,1038506.68,55.5,99.4,19.58,Core business driver; protect availability and marketing investment
+Jeans,Low-margin volume category,948837.57,46.51,67.55,29.06,High volume but margin drag; review pricing or cost structure
+Sweaters,Revenue leader,629080.32,51.8,59.58,31.7,Core business driver; protect availability and marketing investment
+Swim,Low-margin volume category,490878.63,49.26,47.67,38.16,High volume but margin drag; review pricing or cost structure
+Fashion Hoodies & Sweatshirts,Low-margin volume category,476593.36,48.18,46.13,41.83,High volume but margin drag; review pricing or cost structure
+Suits & Sport Coats,Revenue leader,472077.49,59.87,92.55,21.52,Core business driver; protect availability and marketing investment
+Sleep & Lounge,Revenue leader,417419.46,51.86,47.51,42.31,Core business driver; protect availability and marketing investment
+Shorts,Low-margin volume category,384484.76,49.9,43.27,46.43,High volume but margin drag; review pricing or cost structure
+Tops & Tees,Low-margin volume category,376160.8,44.0,39.08,51.66,High volume but margin drag; review pricing or cost structure
+Active,Revenue leader,350772.87,58.1,49.43,35.85,Core business driver; protect availability and marketing investment
+Dresses,Revenue leader,346890.31,54.9,67.15,27.99,Core business driver; protect availability and marketing investment
+Intimates,Low-margin volume category,344835.91,46.8,33.28,50.69,High volume but margin drag; review pricing or cost structure
+Pants,Revenue leader,325535.85,54.05,54.66,38.64,Core business driver; protect availability and marketing investment
+Accessories,Margin leader,303914.58,59.93,47.85,41.82,High-efficiency category; consider scaling to improve overall margin mix
+Blazers & Jackets,Margin leader,216341.62,62.14,78.33,23.7,High-efficiency category; consider scaling to improve overall margin mix
+Maternity,Margin leader,196818.24,55.9,46.83,37.73,High-efficiency category; consider scaling to improve overall margin mix
+Underwear,Margin leader,156261.01,52.95,34.65,61.39,High-efficiency category; consider scaling to improve overall margin mix
+Pants & Capris,Niche category,142614.14,47.23,45.04,41.83,Limited scale or differentiation; monitor but do not over-invest
+Plus,Niche category,122276.25,49.89,39.08,50.19,Limited scale or differentiation; monitor but do not over-invest
+Socks,Niche category,95080.12,39.65,29.02,73.67,Limited scale or differentiation; monitor but do not over-invest
+Suits,High-value acquisition category,90688.08,39.93,63.77,24.24,Strong LTV signal; consider prioritizing for new-user acquisition
+Skirts,Margin leader,76464.49,60.23,48.57,36.0,High-efficiency category; consider scaling to improve overall margin mix
+Leggings,Niche category,64104.22,40.17,30.11,60.64,Limited scale or differentiation; monitor but do not over-invest
+Socks & Hosiery,Margin leader,46162.95,59.77,24.01,65.54,High-efficiency category; consider scaling to improve overall margin mix
+Jumpsuits & Rompers,Niche category,29762.43,46.82,41.29,40.95,Limited scale or differentiation; monitor but do not over-invest
+Clothing Sets,Niche category,13038.68,37.95,51.02,37.31,Limited scale or differentiation; monitor but do not over-invest

@@ -1,0 +1,6 @@
+traffic_source,sessions,browse_sessions,cart_sessions,purchase_sessions,browse_to_cart_rate,cart_to_purchase_rate,session_purchase_rate
+Email,306575,306575,194365,81549,63.4,41.96,26.6
+Adwords,204718,204718,129848,54628,63.43,42.07,26.68
+YouTube,68501,68501,43326,18519,63.25,42.74,27.03
+Facebook,68046,68046,43083,17965,63.31,41.7,26.4
+Organic,33827,33827,21477,9006,63.49,41.93,26.62

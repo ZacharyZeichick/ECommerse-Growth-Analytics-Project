@@ -3,7 +3,7 @@ build_tableau_exports.py
 
 Creates clean Tableau-ready CSVs from existing outputs/tables/ analysis outputs.
 Feeds the 3-tab portfolio dashboard: Executive Overview, Growth Leaks, Action Plan.
-Writes 5 output CSVs to outputs/tableau/.
+Writes 12 output CSVs to outputs/tableau/.
 Run from the repo root: python src/build_tableau_exports.py
 
 Inputs (all from outputs/tables/):
@@ -13,15 +13,25 @@ Inputs (all from outputs/tables/):
   funnel_by_traffic_source.csv
   experiment_priority_matrix.csv
   growth_lever_scorecard.csv
+  monthly_business_metrics.csv
+  order_status_rates.csv
+  first_purchase_category_customer_value.csv
+  product_revenue_margin_quadrant.csv
 
 Outputs (to outputs/tableau/):
-  executive_kpis.csv             - KPI tiles for Executive Overview tab
-  waterfall_data.csv             - Gantt-ready unit economics waterfall stages
-  funnel_summary.csv             - Aggregated 3-stage funnel for Growth Leaks tab
-  buyer_split.csv                - One-time vs. repeat buyer breakdown
-  action_plan_kpis.csv           - KPI tiles for Action Plan tab
-  growth_lever_scorecard.csv     - Lever scorecard for Action Plan tab (fields trimmed)
-  experiment_priority_matrix.csv - Experiment priority table for Action Plan tab
+  executive_kpis.csv                        - KPI tiles for Executive Overview tab
+  waterfall_data.csv                        - Gantt-ready unit economics waterfall stages
+  funnel_summary.csv                        - Aggregated 3-stage funnel for Growth Leaks tab
+  buyer_split.csv                           - One-time vs. repeat buyer breakdown
+  action_plan_kpis.csv                      - KPI tiles for Action Plan tab
+  growth_lever_scorecard.csv                - Lever scorecard for Action Plan tab (fields trimmed)
+  experiment_priority_matrix.csv            - Experiment priority table for Action Plan tab
+  monthly_business_metrics.csv              - Monthly revenue trend for Executive Overview tab
+  order_status_rates.csv                    - Order status donut for Executive Overview tab
+  funnel_by_traffic_source.csv              - Per-channel funnel for Growth Leaks tab
+  first_purchase_category_customer_value.csv - Repeat rate by category for Growth Leaks tab
+  product_revenue_margin_quadrant.csv       - Revenue vs. margin scatter for Growth Leaks tab
+  product_category_recommendations.csv     - Strategic role labels for quadrant color encoding
 """
 
 from pathlib import Path
@@ -365,6 +375,15 @@ def build_experiment_matrix() -> list[dict]:
 
 
 # ---------------------------------------------------------------------------
+# 8–12. Pass-through detail tables (sanitize only, no structural changes)
+# ---------------------------------------------------------------------------
+
+def passthrough(src_filename: str) -> list[dict]:
+    """Read a tables/ CSV, sanitize all string values, preserve all columns."""
+    return [{k: _clean(v) for k, v in row.items()} for row in read_csv(src_filename)]
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 
@@ -382,6 +401,12 @@ def main():
     total += write_tableau_csv(build_action_plan_kpis(),  "action_plan_kpis.csv")
     total += write_tableau_csv(build_scorecard(),          "growth_lever_scorecard.csv")
     total += write_tableau_csv(build_experiment_matrix(),  "experiment_priority_matrix.csv")
+    total += write_tableau_csv(passthrough("monthly_business_metrics.csv"),              "monthly_business_metrics.csv")
+    total += write_tableau_csv(passthrough("order_status_rates.csv"),                    "order_status_rates.csv")
+    total += write_tableau_csv(passthrough("funnel_by_traffic_source.csv"),              "funnel_by_traffic_source.csv")
+    total += write_tableau_csv(passthrough("first_purchase_category_customer_value.csv"), "first_purchase_category_customer_value.csv")
+    total += write_tableau_csv(passthrough("product_revenue_margin_quadrant.csv"),       "product_revenue_margin_quadrant.csv")
+    total += write_tableau_csv(passthrough("product_category_recommendations.csv"),     "product_category_recommendations.csv")
 
     print("=" * 50)
     print(f"Done. {total} total rows written to outputs/tableau/\n")
